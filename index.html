@@ -1,1 +1,107 @@
 
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baibun Shopping</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f7f7f7;color:#222}
+header{background:#172b25;color:white;padding:24px 16px;text-align:center}
+header h1{margin:0;font-size:28px}
+header p{color:#c9d8d0}
+nav{display:flex;justify-content:center;gap:12px;padding:15px;background:white}
+button{border:0;border-radius:9px;padding:12px 18px;background:#176b4a;color:white;font-size:15px;cursor:pointer}
+.container{max-width:1000px;margin:auto;padding:20px}
+h2{text-align:center}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
+.product{background:white;border-radius:14px;padding:12px;text-align:center;box-shadow:0 2px 9px #ddd}
+.product img{width:100%;height:150px;object-fit:cover;border-radius:10px}
+.price{color:#14734c;font-weight:bold}
+.admin{background:white;border-radius:14px;padding:18px;margin-top:30px;display:none}
+input{width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:8px;font-size:15px}
+footer{text-align:center;padding:25px;color:#777}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Baibun Shopping</h1>
+<p>بەخێربێن بۆ فرۆشگای ئۆنلاینمان ❤️</p>
+</header>
+
+<nav>
+<button onclick="showProducts()">بەرهەمەکان</button>
+<button onclick="showAdmin()">بەشی بەڕێوەبەر</button>
+</nav>
+
+<div class="container">
+<h2>بەرهەمە نوێیەکان</h2>
+<div class="products" id="products"></div>
+
+<div class="admin" id="admin">
+<h2>بەڕێوەبردنی بەرهەمەکان</h2>
+<input id="name" placeholder="ناوی بەرهەم">
+<input id="price" type="number" placeholder="نرخی بەرهەم">
+<input id="photo" placeholder="لینکی وێنەی بەرهەم">
+<button onclick="addProduct()">زیادکردنی بەرهەم</button>
+</div>
+</div>
+
+<footer>Baibun Shopping © 2027</footer>
+
+<script>
+let products=JSON.parse(localStorage.getItem("baibun_products")||"[]");
+
+function save(){
+localStorage.setItem("baibun_products",JSON.stringify(products));
+}
+
+function showProducts(){
+document.getElementById("admin").style.display="none";
+}
+
+function showAdmin(){
+document.getElementById("admin").style.display="block";
+}
+
+function render(){
+let area=document.getElementById("products");
+area.innerHTML="";
+products.forEach((p,i)=>{
+area.innerHTML+=`
+<div class="product">
+<img src="${p.photo||'https://placehold.co/300x200?text=Product'}">
+<h3>${p.name}</h3>
+<p class="price">${p.price} دینار</p>
+<button onclick="removeProduct(${i})">سڕینەوە</button>
+</div>`;
+});
+}
+
+function addProduct(){
+let name=document.getElementById("name").value.trim();
+let price=document.getElementById("price").value;
+let photo=document.getElementById("photo").value.trim();
+if(!name||!price){alert("ناو و نرخ بنووسە");return;}
+products.push({name,price,photo});
+save();
+render();
+document.getElementById("name").value="";
+document.getElementById("price").value="";
+document.getElementById("photo").value="";
+alert("بەرهەمەکە زیاد کرا");
+}
+
+function removeProduct(i){
+products.splice(i,1);
+save();
+render();
+}
+
+render();
+</script>
+</body>
+</html>
+
